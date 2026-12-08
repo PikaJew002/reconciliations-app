@@ -34,6 +34,11 @@
             href: '/api-tokens/transaction-import',
             label: 'Transaction import',
         },
+        {
+            id: 'connected-apps',
+            href: '/api-tokens/connected-apps',
+            label: 'Connected apps',
+        },
     ];
 </script>
 

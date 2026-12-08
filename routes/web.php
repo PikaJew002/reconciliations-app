@@ -3,6 +3,7 @@
 use App\Http\Controllers\Accounts\AccountController;
 use App\Http\Controllers\Accounts\AccountImportController;
 use App\Http\Controllers\ApiTokens\ApiTokenController;
+use App\Http\Controllers\ApiTokens\ConnectedAppController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ExtensionAuthController;
 use App\Http\Controllers\Auth\RegisteredUserController;
@@ -98,6 +99,10 @@ Route::middleware('auth')->group(function () {
         ->name('api-tokens.transaction-import.connection.update');
     Route::post('/api-tokens/transaction-import/connection/secret', [ApiTokenController::class, 'regenerateTransactionImportSecret'])
         ->name('api-tokens.transaction-import.connection.secret');
+    Route::get('/api-tokens/connected-apps', [ConnectedAppController::class, 'index'])
+        ->name('api-tokens.connected-apps');
+    Route::delete('/api-tokens/connected-apps/{client}', [ConnectedAppController::class, 'destroy'])
+        ->name('api-tokens.connected-apps.destroy');
     Route::delete('/api-tokens/{token}', [ApiTokenController::class, 'destroy'])
         ->whereNumber('token')
         ->name('api-tokens.destroy');
